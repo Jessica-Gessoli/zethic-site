@@ -55,6 +55,8 @@
   // 06/11/2026 (decisão da Jéssica): os departamentos seguem os 4 pilares do site, na mesma ordem do menu.
   var DEPTOS = [
     { id: "seguranca", nome: "Segurança", pilar: "p-seg", frase: "Os computadores, os sistemas e os dados protegidos por quem cuida disso todo dia.", servicos: [
+      { id: "grc", nome: "Diagnóstico, GRC e governança de IA", tipo: "Projeto e mensalidade", link: "/seguranca#grc",
+        desc: "Diagnóstico de cibersegurança e IA, mapa de riscos e controles e regras de uso de IA, com revisão periódica para a diretoria." },
       { id: "soc", nome: "Centro de operações de segurança (SOC)", tipo: "Mensalidade", link: "/seguranca#soc",
         desc: "Implantação e gestão do departamento inteiro, fora da sua empresa e gerido pela Zethic, como um escritório de contabilidade ou de advocacia." },
       { id: "seguranca-gerenciada", nome: "Segurança Gerenciada", tipo: "Mensalidade", link: "/seguranca#seguranca-gerenciada", niveis: NIVEIS_SEG,

@@ -62,7 +62,9 @@ test("contato da home volta a uma coluna no celular", () => {
   assert.match(ler("assets/css/zethic.css"), /@media \(max-width:52rem\)\{\.home \.contact\{grid-template-columns:1fr\}\}/);
 });
 
-// 28/10/2026 (fronteiras entre as marcas): golpes, diagnóstico, governança e consultoria são da Jéssica Gessoli.
+// 28/10/2026 (fronteiras entre as marcas): golpes, diagnóstico, governança e consultoria eram da Jéssica Gessoli.
+// 20/11/2026 (decisão da Jéssica, plano G4): GRC, governança de IA e diagnósticos passam para a Zethic (pilar Segurança).
+// Golpe (fora da simulação), consultoria, mentoria e mídia continuam fora das páginas da Zethic.
 // Ficha v1.8 (03/11/2026): a LGPD entra na Zethic só como implantação técnica (consultoria segue com a Jéssica Gessoli).
 test("páginas da Zethic não falam de golpes, governança, consultoria nem mídia", () => {
   const corpo = (p) => semObrigatorios(ler(p)).replace(/<script[\s\S]*?<\/script>/g, "").replace(/<head>[\s\S]*?<\/head>/, "");
@@ -70,7 +72,7 @@ test("páginas da Zethic não falam de golpes, governança, consultoria nem míd
     // 06/11/2026 (decisão da Jéssica): a Zethic implanta e opera a plataforma de conscientização e de simulação de golpe.
     // Orientar sobre golpe continua com a Jéssica Gessoli; na Zethic, "golpe" só aparece como simulação.
     const semSimulacao = corpo(p).replace(/[Ss]imulaç(?:ão|ões) de golpe/g, "");
-    assert.doesNotMatch(semSimulacao, /golpe|governan[çc]a de IA|consultoria|[Mm]entoria|[Mm]ídia digital|[Ff]oto e vídeo/, p);
+    assert.doesNotMatch(semSimulacao, /golpe|consultoria|[Mm]entoria|[Mm]ídia digital|[Ff]oto e vídeo/, p);
     for (const m of corpo(p).matchAll(/LGPD/g)) {
       const trecho = corpo(p).slice(Math.max(0, m.index - 160), m.index + 160);
       assert.match(trecho, /[Ii]mplant/, `${p}: LGPD só como implantação técnica`);
@@ -166,10 +168,25 @@ test("Cadeias estratégicas: portos, EUDR, Chegada ao Brasil e minerais crítico
   const tec = ler("tecnologia.html");
   assert.match(tec, /regra EUDR/);
   assert.match(tec, /provedor regional parceiro/);
-  assert.match(tec, /não revende equipamentos: o Negócio compra direto do fornecedor indicado/);
+  // 03/12/2026 (decisão da Jéssica): a Zethic passa a fornecer equipamento, com preço, garantia e fornecedor na proposta.
+  assert.match(tec, /Os equipamentos podem vir pela Zethic, com preço, garantia e fornecedor escritos na proposta, ou ser comprados direto do fornecedor indicado/);
+  assert.doesNotMatch(tec, /não revende equipamento/);
   assert.match(tec, /<h3>Chegada ao Brasil<\/h3>/);
   const futuro = tec.slice(tec.indexOf('id="futuro"'));
   assert.doesNotMatch(futuro, /id="parceiros"/, "Chegada ao Brasil é oferta atual, não 'No futuro'");
   assert.match(futuro, /id="minerais"/);
   assert.match(tec, /não compra nem vende minério/);
+});
+
+// 20/11/2026 (decisão da Jéssica, plano G4): a Zethic contrata e executa GRC, governança de IA e diagnósticos.
+// Sem preço publicado; no menu dos pilares e na loja de pedido de proposta.
+test("Segurança: Diagnóstico, GRC e governança de IA na Zethic", () => {
+  const seg = ler("seguranca.html");
+  const art = seg.match(/<article class="svc" id="grc">[\s\S]*?<\/article>/);
+  assert.ok(art, "serviço na página Segurança");
+  assert.match(art[0], /Diagnóstico de Cibersegurança e IA/);
+  assert.match(art[0], /governança de IA/i);
+  assert.doesNotMatch(art[0], /R\$/);
+  assert.match(ler("_ferramentas/cabecalhos.py"), /\/seguranca#grc/);
+  assert.match(ler("assets/js/zethic-loja.js"), /id: "grc"[^\n]*link: "\/seguranca#grc"/);
 });
