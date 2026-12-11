@@ -59,6 +59,7 @@ FRENTES = [
         "pagina": "/seguranca", "ir": "Conhecer Segurança",
         "img": ("/assets/img/proteger-800", 800, 450),
         "servicos": [
+            ("/seguranca#grc", "Diagnóstico, GRC e governança de IA", "Riscos de cibersegurança e de IA mapeados e sob controle"),
             ("/seguranca#soc", "Centro de operações de segurança (SOC)", "O departamento de segurança do Negócio, terceirizado"),
             ("/seguranca#seguranca-gerenciada", "Segurança gerenciada", "Ameaças monitoradas e backup testado"),
             ("/seguranca#it-ot", "Segurança de IT/OT", "Redes da produção, do campo e do escritório separadas e monitoradas"),

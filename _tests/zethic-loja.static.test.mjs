@@ -127,7 +127,9 @@ test("Zethic: implantação de pedidos, caixa e impressora, sob proposta e neutr
   const h = ler("tecnologia.html");
   const art = h.match(/<article class="svc" id="pedidos-caixa">[\s\S]*?<\/article>/)[0];
   assert.doesNotMatch(art, /R\$/);
-  assert.match(art, /não tem sistema de caixa próprio e não revende equipamento/);
+  // 03/12/2026: a impressora pode vir pela Zethic, com preço, garantia e fornecedor na proposta.
+  assert.match(art, /não tem sistema de caixa próprio/);
+  assert.match(art, /A impressora pode vir pela Zethic, com preço, garantia e fornecedor escritos na proposta/);
   assert.match(art, /se houver vínculo comercial com algum fornecedor, ele vem escrito na proposta/);
   assert.match(art, /configurada só com os dados escritos do contador do Negócio/);
   assert.match(art, /Acompanhamento por 30 dias/);

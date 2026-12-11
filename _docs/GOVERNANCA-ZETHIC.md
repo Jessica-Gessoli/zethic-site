@@ -86,6 +86,12 @@ Documento: "Zethic — Auditoria e plano G4 (20/11/2026)" (https://claude.ai/art
 3. **Ordem de validação dos produtos:** E, C, A, D, B, F, provisória e condicionada a custos, demanda e capacidade.
 4. **Pilotos de IA:** só testes internos com dados fictícios, sem integração com sistemas de produção.
 
+No site (10/12/2026, aprovado pela Jéssica com "Aprovado! Solucionar tudo."): o pilar Segurança ganha o serviço "Diagnóstico, GRC e governança de IA" (`/seguranca#grc`), sem preço, no menu dos pilares e na loja de pedido de proposta. O teste que proibia "governança de IA" nas páginas da Zethic foi ajustado; golpe (fora da simulação), consultoria, mentoria e mídia continuam fora.
+
+### Decisão de 03/12/2026: a Zethic fornece equipamento
+
+Substitui a regra de 06/11/2026 ("a Zethic não revende equipamento"). O site passa a dizer que o equipamento pode vir pela Zethic, com preço, garantia e fornecedor escritos na proposta, ou ser comprado direto do fornecedor. Continuam valendo: a Zethic não tem sistema de caixa próprio, não revende licença nem plataforma de curso e não vende acesso à internet. Trechos mudados: Para o seu Negócio (pergunta "Preciso trocar de computador?"), Tecnologia (caixa e impressora; TI e TO para indústria e agro), resumo da compra (`zethic-comprar.js`) e `llms.txt`. Premissa conservadora, a confirmar pela Jéssica: fornecimento sob encomenda, dentro de uma proposta, sem estoque e sem preço publicado.
+
 Controle financeiro e comercial: planilha "Zethic · Controle financeiro e comercial" (https://claude.ai/artifact/YG5CsdaPqmBogKbH9MNhSr), criada vazia; célula vazia significa não informado.
 
 Google Workspace de zethic.net: aviso de falha de pagamento recebido em 17/11/2026, com suspensão de todos os usuários prevista para 02/12/2026 se não for resolvido.

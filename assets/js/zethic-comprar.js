@@ -150,7 +150,7 @@
     if (c.sup) {
       r.push("<li><b>Planos mensais:</b> pagos antes do mês, mínimo de 3 meses e aviso de 30 dias para sair. Saída antes dos 3 meses: multa de no máximo 1 mensalidade. A implantação (levantamento, inventário e instalação das ferramentas) vale 1 mensalidade, paga com a primeira.</li>");
       r.push("<li><b>Atendimento:</b> segunda a sexta, das 8h às 18h, pelo WhatsApp e pelo e-mail da Zethic. Parada total tem prioridade sobre os outros pedidos, que são respondidos em até 1 dia útil. As horas do plano não acumulam.</li>");
-      r.push("<li><b>Fica de fora:</b> conserto de peça, disco quebrado, aparelho pessoal, programa sem licença. Licenças ficam no nome do cliente, e a Zethic não revende equipamento.</li>");
+      r.push("<li><b>Fica de fora:</b> conserto de peça, disco quebrado, aparelho pessoal, programa sem licença. Licenças ficam no nome do cliente. Equipamento novo, quando precisar, vem em proposta à parte, com preço e garantia escritos.</li>");
     }
     if (estado.site) r.push("<li><b>Site:</b> 40% na compra, 30% na aprovação da versão de teste e 30% quando entra em uso. Cada etapa é aprovada em até 5 dias úteis; sem resposta, conta como aprovada.</li>");
     r.push("<li><b>Desistência:</b> até 7 dias depois da compra, com devolução integral, enquanto o trabalho não começou. Depois, o que foi pago cobre o trabalho feito.</li>");
