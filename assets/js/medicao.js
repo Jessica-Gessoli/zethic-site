@@ -93,6 +93,9 @@
     for (var i = 0; i < pref.length; i++) { pref[i].hidden = false; pref[i].addEventListener("click", function (e) { e.preventDefault(); window.zethicPreferencias(); }); }
     document.addEventListener("click", function (e) {
       var l = e.target.closest && e.target.closest('a[href^="/fale"], a[href^="/agendar"]');
+      // 19/12/2026: botões da página BUCHA vão direto ao wa.me; o evento leva o nome do botão, não o texto da mensagem.
+      var w = e.target.closest && e.target.closest('a[data-cta^="bucha"]');
+      if (w) evento("generate_lead", { canal: "whatsapp", pagina: location.pathname, link: w.getAttribute("data-cta") });
       var x = e.target.closest && e.target.closest('a[href*="podecurtir.zethic.net"], a[href*="jessicagessoli.zethic.net"]');
       if (x) evento("oferta_conjunta", { destino: x.hostname, pagina: location.pathname });
       if (l) evento("generate_lead", { canal: l.getAttribute("href").indexOf("/agendar") === 0 ? "agenda" : "whatsapp", pagina: location.pathname, link: l.getAttribute("href") });

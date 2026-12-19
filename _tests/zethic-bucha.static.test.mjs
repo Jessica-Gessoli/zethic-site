@@ -28,3 +28,13 @@ test("BUCHA: endereço, indexação e regras da marca", () => {
   assert.doesNotMatch(corpo, /em até \d+ (?:horas|minutos)/, "sem prazo de resposta prometido");
   assert.doesNotMatch(h, /<script>|<style>|https:\/\/(?!wa\.me|zethic\.net|www\.linkedin|www\.instagram|www\.googletagmanager|\*\.)/, "sem script inline nem recurso externo novo");
 });
+
+test("BUCHA: clique nos botões conta como lead na medição (com consentimento)", () => {
+  const js = ler("assets/js/medicao.js");
+  assert.match(js, /closest\('a\[data-cta\^="bucha"\]'\)/);
+  assert.match(js, /if \(w\) evento\("generate_lead", \{ canal: "whatsapp"/);
+  const h = ler("bucha.html");
+  assert.match(h, /data-cta="bucha-topo"/);
+  assert.match(h, /data-cta="bucha-fim"/);
+  assert.match(h, /<script src="\/assets\/js\/medicao\.js" defer><\/script>/);
+});
