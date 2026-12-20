@@ -91,7 +91,7 @@ FRENTES = [
     },
     {
         "id": "atendimento", "pilar": "p-tec", "nome": "Atendimento", "rotulo": "Atendimento",
-        "frase": "Crescer pelo WhatsApp, pelo site e pelos dados.",
+        "frase": "Crescer pelo WhatsApp, pelo app e pelos dados.",
         "pagina": "/atendimento", "ir": "Conhecer Atendimento",
         "img": ("/assets/img/crescer-800", 800, 450),
         "servicos": [
