@@ -114,21 +114,14 @@
     { id: "atendimento", nome: "Atendimento", pilar: "p-tec", frase: "O cliente respondido na hora e os dados num lugar só.", servicos: [
       { id: "bot", nome: "Bots de WhatsApp e de comunicação, com CRM leve", tipo: "Projeto e mensalidade", link: "/atendimento#whatsapp", niveis: NIVEIS_BOT,
         desc: "O cliente é respondido na hora, mesmo quando você está ocupado.", fora: "A cobrança da Meta e a plataforma ficam no nome da sua empresa." },
+      // 20/12/2026 (Jéssica, decisão de 28/11): site, manutenção do site, site em movimento e loja virtual saíram da Zethic (decisão de 28/11/2026).
       { id: "painel", nome: "Unificação de redes sociais e de dados", tipo: "Mensalidade", link: "/atendimento#dados",
         desc: "Vendas, atendimento e redes num painel só, com relatórios." },
-      { id: "site", nome: "Site e presença no Google", tipo: "Projeto", link: "/atendimento#site", niveis: NIVEIS_SITE,
-        desc: "O seu Negócio encontrado no Google, com o WhatsApp a um toque.", fora: "Domínio e hospedagem ficam no nome da sua empresa." },
-      { id: "manutencao-site", nome: "Manutenção mensal do site", tipo: "Mensalidade", link: "/atendimento#site",
-        desc: "O site no ar, atualizado e com cópia: textos e fotos trocados, formulário e WhatsApp testados, segurança em dia.", fora: "Domínio e hospedagem ficam no nome da sua empresa." },
-      { id: "site-movimento", nome: "Site em movimento", tipo: "Projeto", link: "/atendimento#site", niveis: NIVEIS_MOVIMENTO,
-        desc: "A sua empresa apresentada com movimento, sem perder velocidade.", fora: "Domínio, hospedagem e vídeos ficam com a sua empresa." },
-      { id: "loja-virtual", nome: "Loja virtual", tipo: "Projeto", link: "/atendimento#site", niveis: NIVEIS_LOJA,
-        desc: "Venda pelo seu próprio site, com pagamento e pedido organizados.", fora: "O plano da plataforma e o domínio ficam no nome da sua empresa." },
       // 09/11/2026 (D5 aprovada pela Jéssica): a página /atendimento#produto-digital já existia; faltava na loja.
       { id: "produto-digital", nome: "Plataforma para curso e produto digital", tipo: "Projeto", link: "/atendimento#produto-digital",
         desc: "A área de cursos montada: área de membros, pagamento, e-mails de acesso e compra de teste.",
         fora: "A plataforma, as vendas e os impostos ficam com o autor. A Zethic não recebe o dinheiro das vendas." },
-      { id: "app", nome: "App: descoberta e protótipo", tipo: "Projeto", link: "/atendimento#site",
+      { id: "app", nome: "App: descoberta e protótipo", tipo: "Projeto", link: "/atendimento#app",
         desc: "A ideia do app testada num protótipo antes do desenvolvimento. O desenvolvimento sai na proposta." }
     ] },
     { id: "financeiro", nome: "Financeiro", pilar: "p-tec", frase: "Contas em dia, caixa previsto e dinheiro que estava escapando de volta.", servicos: [
@@ -297,7 +290,7 @@
   function manual(texto) {
     $("resultado-texto").value = texto;
     $("resultado-whats").href = "https://wa.me/" + (C.WHATSAPP || "5519981800221") + "?text=" + encodeURIComponent(texto);
-    $("resultado-email").href = "mailto:" + (C.EMAIL || "contato@zethic.net") + "?subject=" + encodeURIComponent("Pedido de proposta pela loja da Zethic") + "&body=" + encodeURIComponent(texto);
+    $("resultado-email").href = "mailto:" + (C.EMAIL || "jessicagessoli@gmail.com") + "?subject=" + encodeURIComponent("Pedido de proposta pela loja da Zethic") + "&body=" + encodeURIComponent(texto);
     $("resultado").hidden = false; $("form-pedido").hidden = true;
     $("resultado-titulo").focus();
   }

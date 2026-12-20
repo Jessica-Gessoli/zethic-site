@@ -1,4 +1,4 @@
-Contact: mailto:contato@zethic.net
+Contact: mailto:jessicagessoli@gmail.com
 Expires: 2027-10-11T02:59:00.000Z
 Preferred-Languages: pt, en
 Canonical: https://zethic.net/.well-known/security.txt

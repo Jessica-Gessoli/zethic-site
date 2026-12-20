@@ -1,6 +1,6 @@
 /* Zethic — compra online dos pacotes de entrada (/comprar). Protótipo de 06/11/2026.
    Decisão da Jéssica em 06/11/2026: preço no site só nos pacotes de entrada (suporte de TI Essencial e Padrão,
-   proteção por pessoa e site estático Essencial); o resto segue por pedido de proposta em /loja.
+   proteção por pessoa; o site estático saiu em 20/12/2026 e é da Pode Curtir); o resto segue por pedido de proposta em /loja.
    Valores: material privado "Zethic — planos e valores" (06/11/2026). Regras: telas 4a, 4b, 5, 2 e 9 do mesmo material.
    O pedido fica só nesta aba (sessionStorage). Sem link do Asaas, a página monta a mensagem para o WhatsApp e o e-mail. */
 (function () {
@@ -28,6 +28,8 @@
   var CHAVE = "zethic-compra";
   var estado = { suporte: "", pessoas: 0, site: false, fundador: false };
   try { var s = JSON.parse(sessionStorage.getItem(CHAVE) || "null"); if (s) estado = s; } catch (e) {}
+  // 20/12/2026 (decisão de 28/11): o site estático saiu da Zethic e é da Pode Curtir; um pedido antigo guardado na aba perde o site.
+  estado.site = false;
   function salvar() { try { sessionStorage.setItem(CHAVE, JSON.stringify(estado)); } catch (e) {} }
 
   /* Jornada (06/11/2026, 23h22): /comprar?pacote=consultorio chega da página Consultório e da campanha
@@ -37,8 +39,7 @@
     equipe_pequena: { suporte: "suporte_padrao", pessoas: 3, site: false },
     consultorio: { suporte: "suporte_padrao", pessoas: 3, site: false },
     suporte_essencial: { suporte: "suporte_essencial", pessoas: 0, site: false },
-    suporte_padrao: { suporte: "suporte_padrao", pessoas: 0, site: false },
-    site: { suporte: "", pessoas: 0, site: true }
+    suporte_padrao: { suporte: "suporte_padrao", pessoas: 0, site: false }
   };
   (function () {
     var q = /[?&]pacote=([a-z_]+)/.exec(location.search), p = q && PACOTES[q[1]];
@@ -82,10 +83,6 @@
     var opts = '<option value="0">Nenhuma</option>';
     for (var n = 1; n <= PROTECAO.max; n++) opts += '<option value="' + n + '">' + n + (n === 1 ? " pessoa" : " pessoas") + "</option>";
     $("pessoas").innerHTML = opts;
-    $("grade-site").innerHTML = '<article class="loja-item p-tec"><div class="loja-item-cab"><span class="loja-tipo">Projeto</span><h3>' + SITE.nome + "</h3></div>" +
-      cartaoPreco(SITE, "") + lista(SITE.itens) + '<p><b>Para quem:</b> ' + esc(SITE.para) + ".</p>" +
-      '<p class="loja-fora">Fica de fora: domínio e hospedagem, no nome da sua empresa; textos e fotos, que você envia. <a href="/atendimento#site">Ver o site em detalhe</a></p>' +
-      '<div class="loja-acoes"><button class="por" type="button" id="btn-site" aria-pressed="false">Pôr no pedido</button></div></article>';
 
     Array.prototype.forEach.call(document.querySelectorAll("[data-suporte]"), function (b) {
       b.addEventListener("click", function () {
@@ -95,7 +92,6 @@
       });
     });
     $("pessoas").addEventListener("change", function () { estado.pessoas = parseInt($("pessoas").value, 10) || 0; atualizar(); });
-    $("btn-site").addEventListener("click", function () { estado.site = !estado.site; atualizar(); });
     $("fundador-pedido").addEventListener("change", function () { estado.fundador = $("fundador-pedido").checked; atualizar(); });
   }
 
@@ -129,8 +125,6 @@
     $("pessoas").disabled = !estado.suporte;
     $("pessoas").value = String(estado.pessoas);
     $("protecao-dica").hidden = !!estado.suporte;
-    $("btn-site").setAttribute("aria-pressed", estado.site ? "true" : "false");
-    $("btn-site").textContent = estado.site ? "No pedido · tirar" : "Pôr no pedido";
     $("fundador-pedido").checked = !!estado.fundador;
 
     var vazio = !c.sup && !estado.site;
@@ -215,7 +209,7 @@
     var texto = mensagem(c, dados);
     $("resultado-texto").value = texto;
     $("resultado-whats").href = "https://wa.me/" + (C.WHATSAPP || "5519981800221") + "?text=" + encodeURIComponent(texto);
-    $("resultado-email").href = "mailto:" + (C.EMAIL || "contato@zethic.net") + "?subject=" + encodeURIComponent("Compra pela loja da Zethic") + "&body=" + encodeURIComponent(texto);
+    $("resultado-email").href = "mailto:" + (C.EMAIL || "jessicagessoli@gmail.com") + "?subject=" + encodeURIComponent("Compra pela loja da Zethic") + "&body=" + encodeURIComponent(texto);
     if (prontos.length) {
       $("resultado-titulo").textContent = "Pague pelo Asaas";
       $("resultado-instrucao").textContent = "Abra cada link e pague por Pix ou boleto. Envie também a mensagem abaixo, para a Zethic ligar o pagamento ao seu pedido.";

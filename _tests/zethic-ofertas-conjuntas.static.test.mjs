@@ -11,7 +11,7 @@ test("campanhas: prazo das vagas de janeiro, argumento da Zethic (site, WhatsApp
   for (const c of CAMPANHAS) {
     const h = ler(c + ".html");
     assert.match(h, /compre até 18\/12\/2026 e a implantação começa a partir de 4\/01\/2027/, c);
-    assert.match(h, /href="\/atendimento#site"[\s\S]*href="\/atendimento#whatsapp"[\s\S]*href="\/tecnologia#automacao"/, c);
+    assert.match(h, /href="\/atendimento#app"[\s\S]*href="\/atendimento#whatsapp"[\s\S]*href="\/tecnologia#automacao"/, c); // 20/12/2026: #site virou #app
     assert.match(h, new RegExp(`<p class="parceria">[^<]*<a href="https://podecurtir\\.zethic\\.net/\\?utm_source=zethic&amp;utm_campaign=${c}">Pode Curtir</a>`), c);
     assert.match(h, /zethic-origem\.js/, c);
   }
@@ -34,10 +34,12 @@ test("crédito do checkup na loja, sem citar a fundadora nem outra marca na Zeth
   assert.match(ler("assets/js/zethic-comprar.js"), /Crédito de checkup \(últimos 30 dias\): abater da implantação/);
 });
 
-test("manutenção mensal do site na loja de proposta e na página por necessidade", () => {
-  assert.match(ler("assets/js/zethic-loja.js"), /\{ id: "manutencao-site", nome: "Manutenção mensal do site", tipo: "Mensalidade"/);
-  assert.match(ler("para-o-seu-negocio.html"), /href="\/loja\?itens=manutencao-site"/);
-  assert.match(ler("para-o-seu-negocio.html"), /"@type": "FAQPage"/);
+// 20/12/2026 (decisão de 28/11): site e manutenção do site são da Pode Curtir; a página por necessidade aponta para ela.
+test("site fora da Zethic: a página por necessidade leva à Pode Curtir, parceira", () => {
+  const h = ler("para-o-seu-negocio.html");
+  assert.doesNotMatch(h, /itens=manutencao-site|pacote=site/);
+  assert.match(h, /<p class="parceria">Site, loja virtual, presença no Google e automação comercial são feitos pela Pode Curtir/);
+  assert.match(h, /"@type": "FAQPage"/);
 });
 
 // 16/11/2026: a parte da Jéssica Gessoli deste teste foi para Jessica-Gessoli/jessicagessoli-site (_tests/regras-da-marca).

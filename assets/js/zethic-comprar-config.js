@@ -41,5 +41,5 @@ window.ZETHIC_COMPRA = {
   },
   WHATSAPP: "5519981800221",
   WHATSAPP_TEXTO: "(19) 98180-0221",
-  EMAIL: "contato@zethic.net"
+  EMAIL: "jessicagessoli@gmail.com"
 };
