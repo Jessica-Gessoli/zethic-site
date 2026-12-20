@@ -110,15 +110,17 @@ test("Atendimento e Financeiro com pelo menos 750 palavras no corpo", () => {
   }
 });
 
-test("campanhas por nicho: sem menu, fora do Google, uma chamada de compra, preço de entrada e a volta às necessidades", () => {
+// 20/12/2026 (Jéssica, commit 8c0f151): as páginas de segmento passam a ser indexadas, com canonical própria e no sitemap.
+test("campanhas por nicho: sem menu, no Google, uma chamada de compra, preço de entrada e a volta às necessidades", () => {
   for (const c of CAMPANHAS) {
     const h = ler(c + ".html");
-    assert.match(h, /<meta name="robots" content="noindex, follow">/, c);
+    assert.match(h, /<meta name="robots" content="index, follow">/, c);
+    assert.match(h, new RegExp(`<link rel="canonical" href="https://zethic.net/${c}">`), c);
     assert.doesNotMatch(h, /<!-- cabecalho:inicio -->|class="menu-lista"/, c);
     assert.equal([...h.matchAll(/class="btn btn-main"/g)].length, 1, c);
     assert.match(h, /href="\/para-o-seu-negocio"/, c);
     assert.match(h, /R\$ 282 por mês<\/b> para 3 pessoas/, c);
-    assert.ok(!ler("sitemap.xml").includes("/" + c + "<"), `${c} no sitemap`);
+    assert.ok(ler("sitemap.xml").includes("/" + c + "<"), `${c} fora do sitemap`);
   }
 });
 
