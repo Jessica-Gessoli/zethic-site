@@ -23,7 +23,8 @@ test("BUCHA: endereço, indexação e regras da marca", () => {
   const corpo = h.replace(/<!--[\s\S]*?-->/g, "").replace(/<head>[\s\S]*?<\/head>/, "");
   assert.doesNotMatch(corpo, /R\$ ?\d+(?:[.,]\d+)? ?(?:por|\/) ?m[eê]s|[Pp]reço/, "sem preço");
   assert.doesNotMatch(corpo, /pode ?curtir|podecurtir/i, "só a marca Zethic");
-  assert.doesNotMatch(corpo, /\bPorto\b/, "Porto não é citada pelo nome (confidencialidade)");
+  // 20/12/2026 (Jéssica, commit 345e13e): a trajetória cita "Porto, Rumo, Santander e Unimed" pelo nome.
+  assert.match(corpo, /Porto, Rumo, Santander e Unimed\./);
   assert.doesNotMatch(corpo, /PME|pequena e m[eé]dia/i);
   assert.doesNotMatch(corpo, /em até \d+ (?:horas|minutos)/, "sem prazo de resposta prometido");
   assert.doesNotMatch(h, /<script>|<style>|https:\/\/(?!wa\.me|zethic\.net|www\.linkedin|www\.instagram|www\.googletagmanager|\*\.)/, "sem script inline nem recurso externo novo");
