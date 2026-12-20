@@ -171,7 +171,7 @@ CABECA = """<!DOCTYPE html>
 RODAPE = f"""<footer>
   <div class="wrap">
     <div class="logo" role="img" aria-label="Zethic">{LOGO}</div>
-    <p>© 2026 Zethic. Razão social: Jessica Caroline da Silva Secco Gessoli.</p>
+    <p>© 2026 Zethic.</p>
     <p>CNPJ 67.678.226/0001-17. Campinas, São Paulo, Brasil.</p>
     <p><a href="https://www.linkedin.com/company/144656905/">LinkedIn</a> · <a href="https://www.instagram.com/zethic_net/">Instagram</a> · <a href="/quem-somos">Quem somos</a> · <a href="/privacidade">Privacidade e termos de uso</a> · <a href="/privacidade#cancelamento">Cancelamento e devolução</a>. Cookies só com a sua permissão.<a href="#" data-preferencias-cookies hidden> · Preferências de cookies</a> O pedido fica guardado só nesta aba do navegador até ser enviado. Pagamento por Pix ou boleto, na página do Asaas.</p>
   </div>
