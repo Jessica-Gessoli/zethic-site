@@ -156,7 +156,7 @@ CABECA = """<!DOCTYPE html>
 <meta name="description" content="{desc}">
 <meta http-equiv="Content-Security-Policy" content="{csp}">
 <meta name="color-scheme" content="dark">
-<meta name="robots" content="noindex, follow">
+<meta name="robots" content="index, follow">
 {extra}<link rel="preload" href="/assets/fonts/public-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/public-sans-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="/assets/img/zethic-marca.svg" type="image/svg+xml">
