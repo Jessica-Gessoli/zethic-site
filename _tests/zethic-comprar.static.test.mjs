@@ -25,7 +25,9 @@ test("preços iguais aos do material planos e valores de 06/11/2026", () => {
   assert.match(js, /id: "suporte_essencial", nome: "Suporte de TI Essencial", fundador: 180, depois: 240/);
   assert.match(js, /id: "suporte_padrao", nome: "Suporte de TI Padrão", fundador: 360, depois: 480/);
   assert.match(js, /id: "protecao", nome: "Proteção por pessoa", fundador: 45, depois: 59, max: 10/);
-  assert.match(js, /id: "site_essencial", nome: "Site estático Essencial", fundador: 3000, depois: 3900/);
+  // 20/12/2026 (decisão de 28/11): o site estático saiu da compra da Zethic; é da Pode Curtir.
+  assert.doesNotMatch(ler("comprar.html"), /id="grade-site"|t-site/);
+  assert.match(js, /estado\.site = false;/);
 });
 
 test("regras de pagamento da Zethic: Pix ou boleto, sem cartão, multa de 2% e juros de 1%, site em 40/30/30", () => {
@@ -47,7 +49,8 @@ test("configuração: links do Asaas com o valor exato de cada cobrança, contat
   // O link de R$ 3.000 à vista da Pode Curtir não serve: esta página cobra 40% de entrada no site.
   assert.ok(!Object.values(c.ASAAS_LINKS).includes("https://www.asaas.com/000/c/bzy6eqhwdy5pq3pn"));
   assert.equal(c.WHATSAPP, "5519981800221");
-  assert.equal(c.EMAIL, "contato@zethic.net");
+  // 20/12/2026 (Jéssica): o Workspace de zethic.net está suspenso desde 03/12; o e-mail do site passou a ser jessicagessoli@gmail.com.
+  assert.equal(c.EMAIL, "jessicagessoli@gmail.com");
 });
 
 test("texto pela regra das marcas: sem PME, sem rótulo MEI e golpe só em simulação de golpe", () => {

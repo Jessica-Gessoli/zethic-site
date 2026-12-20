@@ -66,7 +66,7 @@ test("todo link de serviço leva a uma página e a uma âncora que existem", () 
 // A Jéssica aparece na Zethic só na frase institucional da Quem somos e na razão social.
 test("Jéssica Gessoli não aparece na home da Zethic, só na razão social", () => {
   const h = ler("index.html");
-  assert.doesNotMatch(h.replace(/Razão social: [^<]*/, "").replace(/"legalName": "[^"]*"/, ""), /jessicagessoli|J[ée]ssica|Quem fundou a Zethic/);
+  assert.doesNotMatch(h.replace(/Razão social: [^<]*/, "").replace(/"legalName": "[^"]*"/, "").replace(/jessicagessoli@gmail\.com/g, ""), /jessicagessoli|J[ée]ssica|Quem fundou a Zethic/);
   const main = h.match(/<main[\s\S]*?<\/main>/)[0];
   assert.doesNotMatch(main, /mentoria|palestra|recoloca|kit-palestrante/i);
 });

@@ -107,3 +107,11 @@ Google Workspace de zethic.net: aviso de falha de pagamento recebido em 17/11/20
 - [ ] Regularizar o pagamento do Google Workspace de zethic.net até 02/12/2026
 
 Registro no Trello: card "ZETHIC · Planos e valores e site — o que depende da Jéssica (06/11)" (https://trello.com/c/3bVGdiPN).
+
+## 5. Ajustes de 20/12/2026 (aprovados pela Jéssica: "Solucionar tudo")
+
+- **E-mail:** o Google Workspace de zethic.net está suspenso desde 03/12/2026 (aviso do Google no Gmail). Todos os e-mails do site (contato@ e jessica.gessoli@zethic.net) passam a ser jessicagessoli@gmail.com, que é o e-mail em uso. Política de privacidade na versão 1.18. Testes que proibiam o nome da fundadora aceitam só este endereço como exceção.
+- **Site e e-commerce (decisão de 28/11/2026):** site, manutenção do site, site em movimento, loja virtual e o pacote "Site estático Essencial" saíram da Zethic (loja, compra, menu, campanhas e llms.txt). A linha de Atendimento virou "App para clientes ou para a equipe" (`/atendimento#app`); app e bot de WhatsApp ficam com a Zethic. Atendimento e Para o seu Negócio apontam a Pode Curtir num parágrafo de parceria.
+- **BUCHA:** o comentário do código não cita mais a seguradora; a assinatura usa a frase oficial "Tecnologia, automação e IA para o Negócio".
+- **Quem somos:** os dados da fundadora apontam para o LinkedIn e o Instagram, porque jessicagessoli.zethic.net só redireciona para zethic.net desde 19/12/2026.
+- **Pendente (NÃO VERIFICADO):** a agenda em /agendar usa uma página de agendamento do Google Agenda; se ela pertence à conta suspensa, pode não abrir.

@@ -24,7 +24,8 @@ test("configuração: envio desligado até o webhook ser preenchido, com WhatsAp
   const c = ctx.window.ZETHIC_LOJA;
   assert.equal(c.FORM_ENDPOINT, "");
   assert.equal(c.WHATSAPP, "5519981800221");
-  assert.equal(c.EMAIL, "contato@zethic.net");
+  // 20/12/2026 (Jéssica): o Workspace de zethic.net está suspenso desde 03/12; o e-mail do site passou a ser jessicagessoli@gmail.com.
+  assert.equal(c.EMAIL, "jessicagessoli@gmail.com");
 });
 
 test("pedido não se perde: sem webhook ou com falha, a mensagem pronta vai para o WhatsApp e o e-mail", () => {
@@ -46,7 +47,7 @@ test("catálogo pela fronteira de 03/11 (Ficha v1.11 e v1.12): sem capacitação
   assert.match(catalogo, /[Ss]imulaç(?:ão|ões) de golpe/);
   assert.match(catalogo, /CRM leve/);
   assert.doesNotMatch(catalogo, /link: "\/(proteger|organizar|crescer|conectar)/);
-  for (const s of ["site", "bot", "projetos", "seguranca-gerenciada", "soc", "gestao-financeira", "auditoria", "reforma"]) assert.match(catalogo, new RegExp('id: "' + s + '"'));
+  for (const s of ["app", "bot", "projetos", "seguranca-gerenciada", "soc", "gestao-financeira", "auditoria", "reforma"]) assert.match(catalogo, new RegExp('id: "' + s + '"'));
 });
 
 test("páginas: CSP sem inline, cabeçalho da Zethic, privacidade e consentimento", () => {
@@ -70,9 +71,10 @@ test("regras da marca na loja", () => {
   for (const p of [...PAGINAS, ...JS]) {
     // Só o que a pessoa vê: sem comentários de código e sem a razão social, que o rodapé precisa mostrar.
     const h = p.endsWith(".html") ? semTags(ler(p)).replace(/Razão social: Jessica Caroline da Silva Secco Gessoli\./, "") : ler(p).replace(/\/\*[\s\S]*?\*\//g, "");
+    const t = h.replace(/jessicagessoli@gmail\.com/g, ""); // 20/12/2026: o e-mail de contato não é citação da fundadora
     assert.doesNotMatch(h, /\bPME\b|pequena e média empresa/i, p);
     assert.doesNotMatch(h, /\bMEI\b/, p + ": sem o rótulo MEI");
-    assert.doesNotMatch(h, /Jéssica Gessoli|Jessica|Pode Curtir/i, p + ": a fundadora e as outras marcas não aparecem na Zethic");
+    assert.doesNotMatch(t, /Jéssica Gessoli|Jessica|Pode Curtir/i, p + ": a fundadora e as outras marcas não aparecem na Zethic");
     assert.doesNotMatch(h, /Virgínia|Água na Boca|Lucinha|Excellent/i, p + ": sem nome de cliente");
   }
 });
@@ -94,12 +96,11 @@ test("condições de desistência e cancelamento no pedido de proposta", () => {
   for (const p of PAGINAS) assert.match(ler(p), /<a href="\/privacidade#cancelamento">Cancelamento e devolução<\/a>\./, p + ": link no rodapé");
 });
 
-// 06/11/2026, 06h33 (aprovado pela Jéssica): site estático, site em movimento e loja virtual com níveis, sem preço na loja.
-test("site em movimento e loja virtual com níveis, sem preço", () => {
+// 06/11/2026: site, site em movimento e loja virtual entraram na loja. 20/12/2026 (decisão de 28/11): saíram; são da Pode Curtir.
+test("site, manutenção do site, site em movimento e loja virtual fora da loja da Zethic", () => {
   const js = ler("assets/js/zethic-loja.js");
-  assert.match(js, /id: "site-movimento", nome: "Site em movimento"[^\n]*niveis: NIVEIS_MOVIMENTO/);
-  assert.match(js, /id: "loja-virtual", nome: "Loja virtual"[^\n]*niveis: NIVEIS_LOJA/);
-  for (const n of ["Loja de serviços", "Até 30 produtos cadastrados", "Até 100 produtos cadastrados", "Até 5 páginas animadas"]) assert.ok(js.includes(n), n);
+  for (const id of ["site", "manutencao-site", "site-movimento", "loja-virtual"]) assert.doesNotMatch(js, new RegExp('\\{ id: "' + id + '"'), id);
+  assert.match(js, /id: "app", nome: "App: descoberta e protótipo"[^\n]*link: "\/atendimento#app"/);
   assert.doesNotMatch(js, /R\$ ?\d/);
 });
 

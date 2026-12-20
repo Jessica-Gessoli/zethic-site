@@ -21,7 +21,7 @@ const semObrigatorios = (html) => html
 
 test("corpo das páginas das frentes fala só da Zethic", () => {
   for (const p of FRENTES) {
-    const resto = semObrigatorios(ler(p));
+    const resto = semObrigatorios(ler(p)).replace(/jessicagessoli@gmail\.com/g, "");
     assert.doesNotMatch(resto, /j[ée]ssica|jessicagessoli|pode ?curtir|podecurtir/i, p);
   }
 });
@@ -101,7 +101,8 @@ test("Pode Curtir só como parceira de mídia nos serviços de tecnologia", () =
   for (const p of ["atendimento.html"]) {
     const ps = ler(p).match(/<p class="parceria">[\s\S]*?<\/p>/g) || [];
     assert.ok(ps.length >= 1, p);
-    for (const t of ps) {
+    // 20/12/2026 (decisão de 28/11): site, loja virtual, presença no Google e automação comercial são inteiros da Pode Curtir.
+    for (const t of ps.filter((x) => !/^<p class="parceria">Site, loja virtual/.test(x))) {
       assert.match(t, /mídia fica[m]? com a Pode Curtir|mídia e ficam com a Pode Curtir/, p);
       assert.match(t, /tecnologia, com a Zethic/, p);
       assert.match(t, /Uma proposta só, com linhas separadas\./, p);
@@ -145,7 +146,7 @@ test("4 pilares: endereços antigos redirecionam e as 14 linhas da Zethic estão
   const linhas = {
     "seguranca.html": ["soc", "seguranca-gerenciada", "it-ot", "conscientizacao", "lgpd"],
     "tecnologia.html": ["automacao", "infraestrutura", "nuvem", "industria-agro", "futuro"],
-    "atendimento.html": ["site", "whatsapp", "dados"],
+    "atendimento.html": ["app", "whatsapp", "dados"], // 20/12/2026: #site virou #app (site é da Pode Curtir desde 28/11)
     "financeiro.html": ["auditoria", "gestao-financeira", "reforma-tributaria"],
   };
   for (const [p, ids] of Object.entries(linhas)) for (const id of ids) assert.match(ler(p), new RegExp(`id="${id}"`), `${p}#${id}`);

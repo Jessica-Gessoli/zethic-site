@@ -91,13 +91,13 @@ FRENTES = [
     },
     {
         "id": "atendimento", "pilar": "p-tec", "nome": "Atendimento", "rotulo": "Atendimento",
-        "frase": "Crescer pelo WhatsApp, pelo site e pelos dados.",
+        "frase": "Crescer pelo WhatsApp, pelo app e pelos dados.",
         "pagina": "/atendimento", "ir": "Conhecer Atendimento",
         "img": ("/assets/img/crescer-800", 800, 450),
         "servicos": [
             ("/atendimento#whatsapp", "Bots de WhatsApp e de comunicação", "Bot com passagem para a equipe e CRM leve"),
             ("/atendimento#dados", "Unificação de redes sociais e de dados", "Vendas, atendimento e redes num painel só"),
-            ("/atendimento#site", "Site, app e presença no Google", "O cliente encontra a empresa e chega ao contato"),
+            ("/atendimento#app", "App para clientes ou para a equipe", "Pedido, agenda e rotina num app próprio"),
             ("/atendimento#produto-digital", "Plataforma para curso e produto digital", "Plataforma, página de vendas e entrega automática"),
         ],
     },
